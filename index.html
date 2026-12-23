@@ -11,15 +11,15 @@ html{-webkit-text-size-adjust:100%}
 body{min-width:858px;background:#d6d7d9;color:var(--ink);font-family:"Pretendard Report",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 b{font-weight:700}
 
-/* 상단 메뉴 */
-.bar{height:58px;background:var(--ink)}
+/* 상단 메뉴: 스크롤해도 화면 위에 고정 */
+.bar{position:sticky;top:0;z-index:10;height:58px;background:var(--ink)}
 .bar .in{width:794px;height:58px;margin:0 auto;display:flex;align-items:center}
 .bar a{color:#fff;font-size:16.5px;font-weight:500;text-decoration:none;margin-right:21px}
 .bar button{margin-left:auto;width:158px;height:38px;border:0;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 
-/* A4 페이지 */
+/* A4 페이지 (scroll-margin-top: 메뉴로 이동할 때 상단 메뉴 58px + 여백 28px만큼 비움) */
 main{padding:28px 0}
-.page{position:relative;width:794px;height:1123px;margin:0 auto 28px;background:#f8f8f7;overflow:hidden}
+.page{position:relative;width:794px;height:1123px;margin:0 auto 28px;background:#f8f8f7;overflow:hidden;scroll-margin-top:86px}
 .page:last-child{margin-bottom:0}
 .cover{background:var(--blue);color:#fff}
 .art{position:absolute;left:0;top:0;width:794px;height:1123px;pointer-events:none}
