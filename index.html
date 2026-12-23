@@ -121,6 +121,11 @@ main{padding:28px 0}
 .cmt{--l:27px;font-size:16px;color:#dfe4ff}.cmt b{color:#fff}
 .dis{--l:19px;font-size:12px;color:var(--g2)}
 
+/* 큰 화면: 폭 1920px부터 화면 폭에 비례해 전체 확대 (배율 --z는 아래 스크립트가 계산) */
+@media screen and (min-width:1920px){
+  body{zoom:var(--z,1)}
+}
+
 /* 인쇄: A4 한 장에 한 페이지 */
 @page{size:210mm 297mm;margin:0}
 @media print{
@@ -594,6 +599,9 @@ main{padding:28px 0}
 
 </main>
 <script>
+/* 화면 폭 ÷ 1920 = 확대 배율. 1920px에서 1배, 2560px에서 1.33배, 3840px에서 2배 */
+function fitWide(){document.documentElement.style.setProperty('--z',Math.max(1,window.innerWidth/1920))}
+fitWide();window.addEventListener('resize',fitWide);
 document.getElementById('printBtn').onclick=function(){window.print()};
 document.getElementById('copyBtn').onclick=function(){
   var text=document.getElementById('clause').innerText.replace(/\s*\n\s*/g,' ').replace(/^"|"$/g,'');
